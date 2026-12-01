@@ -1,6 +1,12 @@
 """pytorchexample: A Flower / PyTorch app."""
 
 import torch
+# add this to the imports
+import time
+import pickle
+from pytorchexample.task import TrainProcessMetadata
+from flwr.app import ConfigRecord
+
 from flwr.app import ArrayRecord, Context, Message, MetricRecord, RecordDict
 from flwr.clientapp import ClientApp
 
@@ -15,6 +21,8 @@ app = ClientApp()
 @app.train()
 def train(msg: Message, context: Context):
     """Train the model on local data."""
+
+    start_time = time.time()
 
     # Load the model and initialize it with the received weights
     model = Net()
@@ -37,14 +45,30 @@ def train(msg: Message, context: Context):
         device,
     )
 
+    # Construct a TrainProcessMetadata object
+    train_metadata = TrainProcessMetadata(
+        training_time=time.time() - start_time,
+        converged=True,
+        training_losses={"final": train_loss},
+    )
+
+    # Serialize the TrainProcessMetadata object to bytes
+    train_meta_bytes = pickle.dumps(train_metadata)
+    # Construct a ConfigRecord
+    config_record = ConfigRecord({"meta": train_meta_bytes})
+
+    # end_time = time.time()
+    # training_time = end_time - start_time
+
     # Construct and return reply Message
     model_record = ArrayRecord(model.state_dict())
     metrics = {
         "train_loss": train_loss,
         "num-examples": len(trainloader.dataset),
+        # "training_time": training_time,  # New metric
     }
     metric_record = MetricRecord(metrics)
-    content = RecordDict({"arrays": model_record, "metrics": metric_record})
+    content = RecordDict({"arrays": model_record, "metrics": metric_record, "train_metadata": config_record})
     return Message(content=content, reply_to=msg)
 
 

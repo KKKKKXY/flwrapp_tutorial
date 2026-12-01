@@ -8,7 +8,16 @@ from flwr_datasets import FederatedDataset
 from flwr_datasets.partitioner import IidPartitioner
 from torch.utils.data import DataLoader
 from torchvision.transforms import Compose, Normalize, ToTensor
+# add this at the bottom of the imports
+from dataclasses import dataclass
 
+@dataclass
+class TrainProcessMetadata:
+    """Metadata about the training process."""
+
+    training_time: float
+    converged: bool
+    training_losses: dict[str, float]  # e.g. { "epoch_1": 0.5, "epoch_2": 0.3 }
 
 class Net(nn.Module):
     """Model (simple CNN adapted from 'PyTorch: A 60 Minute Blitz')"""

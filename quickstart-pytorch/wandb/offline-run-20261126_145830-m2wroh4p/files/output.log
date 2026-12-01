@@ -1,0 +1,89 @@
+[92mINFO [0m:      Starting CustomFedAdagrad strategy:
+[92mINFO [0m:      	├── Number of rounds: 3
+[92mINFO [0m:      	├── ArrayRecord (0.24 MB)
+[92mINFO [0m:      	├── ConfigRecord (train): {'lr': 0.1}
+[92mINFO [0m:      	├── ConfigRecord (evaluate): (empty!)
+[92mINFO [0m:      	├──> FedOpt settings:
+[92mINFO [0m:      	│	├── eta (0.1) | eta_l (0.1)
+[92mINFO [0m:      	│	├── beta_1 (0) | beta_2 (0)
+[92mINFO [0m:      	│	└── tau (0.001)
+[92mINFO [0m:      	├──> Sampling:
+[92mINFO [0m:      	│	├──Fraction: train (1.00) | evaluate ( 1.00)
+[92mINFO [0m:      	│	├──Minimum nodes: train (2) | evaluate (2)
+[92mINFO [0m:      	│	└──Minimum available nodes: 2
+[92mINFO [0m:      	└──> Keys in records:
+[92mINFO [0m:      		├── Weighted by: 'num-examples'
+[92mINFO [0m:      		├── ArrayRecord key: 'arrays'
+[92mINFO [0m:      		└── ConfigRecord key: 'config'
+[92mINFO [0m:
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[92mINFO [0m:      Initial global evaluation results: {'accuracy': 0.0976, 'loss': 2.3040104123610483}
+[92mINFO [0m:
+[92mINFO [0m:      [ROUND 1/3]
+[92mINFO [0m:      configure_train: Sampled 2 nodes (out of 2)
+[36m(ClientAppActor pid=40459)[0m Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[92mINFO [0m:      {'training_time': 6.2643818855285645, 'converged': True, 'training_losses': {'final': 2.130845297241211}}
+[92mINFO [0m:      {'training_time': 6.2644407749176025, 'converged': True, 'training_losses': {'final': 2.114183442878723}}
+[92mINFO [0m:      aggregate_train: Received 2 results and 0 failures
+[92mINFO [0m:      	└──> Aggregated MetricRecord: {'train_loss': 2.1225143700599673}
+[92mINFO [0m:      configure_evaluate: Sampled 2 nodes (out of 2)
+[92mINFO [0m:      aggregate_evaluate: Received 2 results and 0 failures
+[92mINFO [0m:      	└──> Aggregated MetricRecord: {'eval_loss': 2.307738977632705, 'eval_acc': 0.0986}
+[92mINFO [0m:      Global evaluation
+[92mINFO [0m:      	└──> MetricRecord: {'accuracy': 0.0998, 'loss': 2.3071806159200547}
+[92mINFO [0m:      💡 New best global model found: 0.099800
+[92mINFO [0m:      💾 New best model saved to disk: model_state_acc_0.0998_round_1.pth
+[92mINFO [0m:
+[92mINFO [0m:      [ROUND 2/3]
+[92mINFO [0m:      configure_train: Sampled 2 nodes (out of 2)
+[92mINFO [0m:      {'training_time': 3.5670766830444336, 'converged': True, 'training_losses': {'final': 2.1527943246841432}}
+[92mINFO [0m:      {'training_time': 3.5671160221099854, 'converged': True, 'training_losses': {'final': 2.138756907272339}}
+[92mINFO [0m:      aggregate_train: Received 2 results and 0 failures
+[92mINFO [0m:      	└──> Aggregated MetricRecord: {'train_loss': 2.1457756159782413}
+[92mINFO [0m:      configure_evaluate: Sampled 2 nodes (out of 2)
+[92mINFO [0m:      aggregate_evaluate: Received 2 results and 0 failures
+[92mINFO [0m:      	└──> Aggregated MetricRecord: {'eval_loss': 2.283372322465204, 'eval_acc': 0.1254}
+[92mINFO [0m:      Global evaluation
+[92mINFO [0m:      	└──> MetricRecord: {'accuracy': 0.1293, 'loss': 2.2831815798071364}
+[92mINFO [0m:      💡 New best global model found: 0.129300
+[92mINFO [0m:      💾 New best model saved to disk: model_state_acc_0.1293_round_2.pth
+[92mINFO [0m:
+[92mINFO [0m:      [ROUND 3/3]
+[92mINFO [0m:      configure_train: Sampled 2 nodes (out of 2)
+[92mINFO [0m:      {'training_time': 3.538058042526245, 'converged': True, 'training_losses': {'final': 2.149406414413452}}
+[92mINFO [0m:      {'training_time': 3.5387678146362305, 'converged': True, 'training_losses': {'final': 2.1563325448989867}}
+[92mINFO [0m:      aggregate_train: Received 2 results and 0 failures
+[92mINFO [0m:      	└──> Aggregated MetricRecord: {'train_loss': 2.1528694796562196}
+[92mINFO [0m:      configure_evaluate: Sampled 2 nodes (out of 2)
+[92mINFO [0m:      aggregate_evaluate: Received 2 results and 0 failures
+[92mINFO [0m:      	└──> Aggregated MetricRecord: {'eval_loss': 2.232706125374812, 'eval_acc': 0.1542}
+[92mINFO [0m:      Global evaluation
+[92mINFO [0m:      	└──> MetricRecord: {'accuracy': 0.1567, 'loss': 2.23216498652591}
+[92mINFO [0m:      💡 New best global model found: 0.156700
+[92mINFO [0m:      💾 New best model saved to disk: model_state_acc_0.1567_round_3.pth
+[92mINFO [0m:
+[92mINFO [0m:      Strategy execution finished in 30.50s
+[92mINFO [0m:
+[92mINFO [0m:      Final results:
+[92mINFO [0m:
+[92mINFO [0m:      	Global Arrays:
+[92mINFO [0m:      		ArrayRecord (0.238 MB)
+[92mINFO [0m:      	
+[92mINFO [0m:      	Aggregated ClientApp-side Train Metrics:
+[92mINFO [0m:      	{ 1: {'train_loss': '2.1225e+00'},
+[92mINFO [0m:      	  2: {'train_loss': '2.1458e+00'},
+[92mINFO [0m:      	  3: {'train_loss': '2.1529e+00'}}
+[92mINFO [0m:      	
+[92mINFO [0m:      	Aggregated ClientApp-side Evaluate Metrics:
+[92mINFO [0m:      	{ 1: {'eval_acc': '9.8600e-02', 'eval_loss': '2.3077e+00'},
+[92mINFO [0m:      	  2: {'eval_acc': '1.2540e-01', 'eval_loss': '2.2834e+00'},
+[92mINFO [0m:      	  3: {'eval_acc': '1.5420e-01', 'eval_loss': '2.2327e+00'}}
+[92mINFO [0m:      	
+[92mINFO [0m:      	ServerApp-side Evaluate Metrics:
+[92mINFO [0m:      	{ 0: {'accuracy': '9.7600e-02', 'loss': '2.3040e+00'},
+[92mINFO [0m:      	  1: {'accuracy': '9.9800e-02', 'loss': '2.3072e+00'},
+[92mINFO [0m:      	  2: {'accuracy': '1.2930e-01', 'loss': '2.2832e+00'},
+[92mINFO [0m:      	  3: {'accuracy': '1.5670e-01', 'loss': '2.2322e+00'}}
+[92mINFO [0m:
+[36m(ClientAppActor pid=40456)[0m Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[92mINFO [0m:
